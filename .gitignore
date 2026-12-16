@@ -1,0 +1,16 @@
+# Environment variables and passwords
+.env
+
+# Python cache
+__pycache__
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Virtual environments
+venn
+.venv
+
+# Temporary files
+*.log
