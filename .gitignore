@@ -13,4 +13,4 @@ venn
 .venv
 
 # Temporary files
-*.log
+*.log  

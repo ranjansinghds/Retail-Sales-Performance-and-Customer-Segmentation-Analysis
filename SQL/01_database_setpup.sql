@@ -27,3 +27,7 @@ SELECT table_name
 FROM information_schema.tables
 WHERE table_schema = 'public'
   AND table_name = 'retail_transactions';
+
+-- Checking the number of records in the retail_transactions table
+SELECT COUNT(*) AS total_records
+FROM public.retail_transactions;
