@@ -31,3 +31,5 @@ WHERE table_schema = 'public'
 -- Checking the number of records in the retail_transactions table
 SELECT COUNT(*) AS total_records
 FROM public.retail_transactions;
+
+ALTER USER postgres WITH PASSWORD 'Ranjan@#$!123';
