@@ -32,4 +32,4 @@ WHERE table_schema = 'public'
 SELECT COUNT(*) AS total_records
 FROM public.retail_transactions;
 
-ALTER USER postgres WITH PASSWORD 'Ranjan@#$!123';
+
