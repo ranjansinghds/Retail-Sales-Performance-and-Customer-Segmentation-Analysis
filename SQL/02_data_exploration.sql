@@ -33,3 +33,12 @@ SELECT COUNT(*) AS duplicate_groups,
        SUM(row_count) AS rows_in_duplicate_groups,
        SUM(row_count - 1) AS duplicate_records
 FROM duplicate_groups;
+
+-- 5. Check unusual quantity and price values
+
+SELECT
+    COUNT(*) FILTER (WHERE quantity < 0) AS negative_quantity,
+    COUNT(*) FILTER (WHERE quantity = 0) AS zero_quantity,
+    COUNT(*) FILTER (WHERE price < 0) AS negative_price,
+    COUNT(*) FILTER (WHERE price = 0) AS zero_price
+FROM public.retail_transactions;
