@@ -34,6 +34,7 @@ SELECT COUNT(*) AS duplicate_groups,
        SUM(row_count - 1) AS duplicate_records
 FROM duplicate_groups;
 
+
 -- 5. Check unusual quantity and price values
 
 SELECT
@@ -41,4 +42,23 @@ SELECT
     COUNT(*) FILTER (WHERE quantity = 0) AS zero_quantity,
     COUNT(*) FILTER (WHERE price < 0) AS negative_price,
     COUNT(*) FILTER (WHERE price = 0) AS zero_price
+FROM public.retail_transactions;
+
+
+-- 6. Checked cancalled invoices
+
+SELECT 
+COUNT(*) AS cancelled_invoices,
+COUNT(DISTINCT invoice) AS unique_cancelled_invoices
+FROM public.retail_transactions
+WHERE invoice LIKE 'C%';
+
+
+-- 7. Count unique business entities (customers, products, invoices)
+
+SELECT
+COUNT(DISTINCT  invoice) AS unique_invoices,
+COUNT(DISTINCT stock_code) As unique_products,
+COUNT(DISTINCT customer_id) AS unique_customers,
+COUNT(DISTINCT country) AS unique_countries
 FROM public.retail_transactions;
