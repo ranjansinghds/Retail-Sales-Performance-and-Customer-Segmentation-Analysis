@@ -54,7 +54,7 @@ FROM public.retail_transactions
 WHERE invoice LIKE 'C%';
 
 
--- 7. Count unique business entities (customers, products, invoices)
+-- 7. Count unique business entities (customers, products, invoices, country)
 
 SELECT
 COUNT(DISTINCT  invoice) AS unique_invoices,
@@ -62,3 +62,14 @@ COUNT(DISTINCT stock_code) As unique_products,
 COUNT(DISTINCT customer_id) AS unique_customers,
 COUNT(DISTINCT country) AS unique_countries
 FROM public.retail_transactions;
+
+
+-- 8. Analyze invoice prefixes
+
+SELECT
+    LEFT(invoice, 1) AS invoice_prefix,
+    COUNT(*) AS total_records,
+    COUNT(DISTINCT invoice) AS unique_invoices
+FROM public.retail_transactions
+GROUP BY LEFT(invoice, 1)
+ORDER BY total_records DESC;
