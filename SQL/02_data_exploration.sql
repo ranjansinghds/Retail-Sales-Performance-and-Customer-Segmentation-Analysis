@@ -67,9 +67,9 @@ FROM public.retail_transactions;
 -- 8. Analyze invoice prefixes
 
 SELECT
-    LEFT(invoice, 1) AS invoice_prefix,
-    COUNT(*) AS total_records,
-    COUNT(DISTINCT invoice) AS unique_invoices
+LEFT(invoice, 1) AS invoice_prefix,
+COUNT(*) AS total_records,
+COUNT(DISTINCT invoice) AS unique_invoices
 FROM public.retail_transactions
 GROUP BY LEFT(invoice, 1)
 ORDER BY total_records DESC;
