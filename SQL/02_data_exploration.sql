@@ -73,3 +73,25 @@ COUNT(DISTINCT invoice) AS unique_invoices
 FROM public.retail_transactions
 GROUP BY LEFT(invoice, 1)
 ORDER BY total_records DESC;
+
+
+-- 9. Investigate A-prefix invoices
+
+SELECT
+invoice, stock_code, description, quantity, invoice_date, price, customer_id, country
+FROM public.retail_transactions
+WHERE invoice LIKE 'A%'
+ORDER BY invoice;
+
+
+--I've investigated:
+
+--1. Total records and date range.
+--2. Missing values.
+--3. Duplicate records.
+--4. Negative and zero quantities.
+--5. Negative and zero prices.
+--6. Cancelled invoices.
+--7. Unique invoices, products, customers and countries.
+--8. Invoice prefixes.
+--9. A-prefix bad debt adjustments.
