@@ -114,6 +114,7 @@ LIMIT 20;
 
 
 -- 08. Top 5 Products by revenue in each country
+-- Excluding adjustment-related transactions
 
 WITH country_product_sales AS (
     SELECT country, stock_code, MAX(description) AS product_description,
@@ -124,7 +125,8 @@ WITH country_product_sales AS (
     FROM  public.valid_sales
     WHERE quantity > 0
         AND price > 0
-        AND stock_code NOT IN ('M', 'DOT', 'POST')
+        AND stock_code NOT IN ('M', 'DOT', 'POST', 'ADJUST', 'ADJUST2')
+        AND UPPER(COALESCE(description, '')) NOT LIKE '%ADJUST%'
     GROUP BY country, stock_code
 ),
 
@@ -143,3 +145,19 @@ SELECT country, product_rank, stock_code, product_description, total_revenue, to
 FROM ranked_products
 WHERE product_rank <= 5
 ORDER BY country, product_rank;
+
+
+-- 09. Investigate Non-Standard product codes
+
+SELECT stock_code, MAX(description) AS product_description,
+    COUNT(*) AS total_records, SUM(quantity) AS total_quantity,
+    SUM(quantity * price) AS total_value, COUNT(DISTINCT invoice) AS total_invoices
+FROM public.valid_sales
+WHERE stock_code NOT IN ('M', 'DOT', 'POST')
+    AND(
+        stock_code = 'ADJUST'
+        OR UPPER(description) LIKE '%ADJUST%'
+        OR UPPER(description) LIKE '%POSTAGE%'
+    )
+GROUP BY stock_code
+ORDER BY total_value DESC; 
