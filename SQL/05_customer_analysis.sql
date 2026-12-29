@@ -30,3 +30,8 @@ SELECT country, customer_rank, customer_id, total_orders, total_quantity_purchas
 FROM ranked_customers
 WHERE customer_rank <= 10
 ORDER BY country, customer_rank;
+
+
+-- 02. Top 20 Customers by revenue overall
+
+SELECT customer_id, COUNT()
