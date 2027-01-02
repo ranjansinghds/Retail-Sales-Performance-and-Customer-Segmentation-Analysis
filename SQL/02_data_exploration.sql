@@ -1,4 +1,4 @@
--- 1. Check totakl number of records in the retail_transactions table
+-- 1. Check total number of records in the retail_transactions table
 SELECT COUNT(*) AS total_records
 FROM public.retail_transactions;
 
